@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>꿀잼꿀템 모음집</title>
+  <style>
+    :root {
+      --bg: #fdfaf3;
+      --surface: #ffffff;
+      --surface-2: #f6efe0;
+      --text: #1c1917;
+      --muted: #6b6359;
+      --border: rgba(28, 25, 23, 0.09);
+      --accent: #f59e0b;
+      --accent-ink: #1c1917;
+      --cta: #ea580c;
+      --cta-ink: #ffffff;
+      --shadow: 0 8px 24px rgba(28, 25, 23, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #151311;
+        --surface: #201d1a;
+        --surface-2: #2a2520;
+        --text: #f5f2ec;
+        --muted: #a89f93;
+        --border: rgba(255, 255, 255, 0.09);
+        --accent: #fbbf24;
+        --accent-ink: #151311;
+        --cta: #f97316;
+        --cta-ink: #ffffff;
+        --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px calc(32px + env(safe-area-inset-bottom));
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      flex: none;
+    }
+    h1 {
+      margin: 0;
+      font-family: Jua, Pretendard, sans-serif;
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+    .handle {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .count-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .sub {
+      margin: 12px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .search-box {
+      margin-top: 14px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .card[hidden] { display: none; }
+    .thumb-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .num-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(28, 25, 23, 0.86);
+      color: #fbbf24;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+    .body {
+      padding: 14px 15px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .item-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .item-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      flex: 1;
+    }
+    .cta {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--cta);
+      color: var(--cta-ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .cta:active { opacity: 0.88; }
+    .empty {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      font-size: 14px;
+      display: none;
+    }
+    .footer {
+      margin-top: 22px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="brand-row">
+        <div class="brand">
+          <img class="logo" src="avatar.png" alt="꿀잼꿀템" style="object-fit:cover;padding:0;border:2px solid var(--accent);">
+          <div>
+            <h1>꿀잼꿀템 모음집</h1>
+            <div class="handle">@gguljamtem · 영상 속 꿀템 모아보기</div>
+          </div>
+        </div>
+        <span class="count-pill" id="countPill">총 3개</span>
+      </div>
+      <p class="sub">쇼츠에서 본 번호나 상품 이름으로 바로 찾아보세요.</p>
+      <div class="search-box">
+        <input id="q" type="search" placeholder="예: #2, 전기담요, 트레이, 양말..." autocomplete="off">
+      </div>
+    </header>
+
+    <main class="grid" id="grid">
+      <article class="card" data-search="#3 회전 트레이 양념통 정리함 주방 냉장고">
+        <div class="thumb-wrap">
+          <img src="item_3.jpg" alt="360도 회전 트레이 양념통 정리함">
+          <span class="num-badge">#3</span>
+        </div>
+        <div class="body">
+          <h2 class="item-title">360도 2단 회전 트레이 양념통 정리함</h2>
+          <p class="item-desc">돌리기만 하면 안쪽 양념통도 한 번에 쏙! 냉장고·주방·화장대 정리 끝.</p>
+          <a class="cta" href="https://link.coupang.com/a/jompYEgLvN" target="_blank" rel="noopener">쿠팡에서 바로 보기 →</a>
+        </div>
+      </article>
+
+      <article class="card" data-search="#2 usb 전기담요 무릎담요 망토형 겨울 난방">
+        <div class="thumb-wrap">
+          <img src="item_2.jpg" alt="USB 전기담요">
+          <span class="num-badge">#2</span>
+        </div>
+        <div class="body">
+          <h2 class="item-title">망토형 USB 전기담요</h2>
+          <p class="item-desc">USB만 꽂으면 3단계 온도 조절, 어깨·무릎 어디든 따뜻하게! 세탁기 세탁 가능.</p>
+          <a class="cta" href="https://link.coupang.com/a/jomiXjDVOm" target="_blank" rel="noopener">쿠팡에서 바로 보기 →</a>
+        </div>
+      </article>
+
+      <article class="card" data-search="#1 코비아 여성 골지양말 장목 8켤레 세트">
+        <div class="thumb-wrap">
+          <img src="item_1.jpg" alt="여성 골지양말 장목 8켤레">
+          <span class="num-badge">#1</span>
+        </div>
+        <div class="body">
+          <h2 class="item-title">여성 골지양말 장목 4컬러 8켤레 세트</h2>
+          <p class="item-desc">쫀쫀한 골지에 데일리 4가지 컬러가 총 8켤레! 사계절 데일리 양말 세트.</p>
+          <a class="cta" href="https://link.coupang.com/a/joaaAwVm6C" target="_blank" rel="noopener">쿠팡에서 바로 보기 →</a>
+        </div>
+      </article>
+    </main>
+
+    <div class="empty" id="empty">검색한 상품이 아직 없어요. 번호나 다른 키워드로 찾아보세요!</div>
+
+    <footer class="footer">
+      이 페이지의 상품 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    </footer>
+  </div>
+
+  <script>
+    const q = document.getElementById('q');
+    const cards = Array.from(document.querySelectorAll('.card'));
+    const empty = document.getElementById('empty');
+    const countPill = document.getElementById('countPill');
+    q.addEventListener('input', () => {
+      const term = q.value.trim().toLowerCase();
+      let shown = 0;
+      for (const c of cards) {
+        const text = (c.dataset.search + ' ' + c.textContent).toLowerCase();
+        const hit = !term || text.includes(term);
+        c.hidden = !hit;
+        if (hit) shown++;
+      }
+      empty.style.display = shown === 0 ? 'block' : 'none';
+      countPill.textContent = term ? `${shown}개 검색됨` : `총 ${cards.length}개`;
+    });
+  </script>
+</body>
+</html>
