@@ -250,11 +250,32 @@
       text-align: center;
       line-height: 1.55;
     }
-    @media (max-width: 420px) {
+    @media (max-width: 640px) {
       .wrap { padding: 14px 12px calc(28px + env(safe-area-inset-bottom)); }
-      .hero { padding: 17px 15px; border-radius: 20px; }
-      h1 { font-size: 20px; }
-      .grid { grid-template-columns: 1fr; gap: 12px; }
+      .hero { padding: 16px 14px; border-radius: 18px; }
+      h1 { font-size: 19px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .card { border-radius: 15px; }
+      .thumb-wrap { aspect-ratio: 1 / 1; }
+      .num-badge { top: 8px; left: 8px; font-size: 11px; padding: 3px 8px; }
+      .body { padding: 10px 10px 11px; gap: 5px; }
+      .item-title {
+        font-size: 13.5px;
+        line-height: 1.35;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .item-desc {
+        font-size: 11.5px;
+        line-height: 1.38;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .hint { font-size: 11px; margin-top: 2px; }
     }
   </style>
 </head>
